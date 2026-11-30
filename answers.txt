@@ -1,0 +1,101 @@
+CSE233 - Assignment 2 - Answers
+Name: Sondos Ahmed Ibrahim
+
+==================================================
+PART 1: WHAT EACH FILE DOES
+==================================================
+
+process_creation.c (Lab 5, Exercise 1)
+--------------------------------------
+This program makes a new process with fork().
+After fork() there are two processes:
+  - the parent (the first process)
+  - the child (a copy of the parent)
+Both of them run the code after fork().
+fork() gives a different number to each one:
+  - 0 means: this is the child.
+  - a number bigger than 0 means: this is the parent.
+  - a number smaller than 0 means: fork failed.
+The program checks this number with if / else.
+The child prints "This is the child process" and its PID.
+The parent prints "This is the parent process" and its PID.
+If fork fails, it prints "Fork failed!".
+The two lines can come in any order, because both processes run at the same
+time.
+
+file1.c and file2.c (Lab 5, Exercise 5)
+---------------------------------------
+These two files make one program together.
+  - file1.c has the function hello(). It prints "Hello from file1!".
+  - file2.c has main(). It calls hello(). The code of hello() is not in
+    this file.
+Each file is compiled alone into an object file (.o).
+But file2.o does not know where hello() is.
+The linker puts file1.o and file2.o together and finds hello().
+The result is one program: output_program.
+It prints "Hello from file1!".
+
+Task: change one file and compile again.
+If I change the message in file1.c, I compile file1.c again and link again.
+file2.c does not change.
+If I delete hello() from file1.c, the linker gives an error:
+"undefined reference to hello".
+This shows that the linker connects the files.
+
+simple_program.c (Lab 5, Exercise 6)
+------------------------------------
+This program prints "This is a simple program." with printf().
+I use the command "ldd simple_program" to see the libraries it needs.
+The list shows these libraries:
+  - linux-vdso.so.1 : a small library from the kernel.
+  - libc.so.6 : the C library. It has printf().
+  - ld-linux-x86-64.so.2 : the dynamic loader. It loads the libraries.
+The libraries are loaded when the program runs, not when it is compiled.
+The numbers and paths can be different on each computer.
+
+Lab 5 terminal commands (Exercises 2, 3 and 4)
+----------------------------------------------
+These exercises use terminal commands. There is no C code.
+  - sleep 300 &  : starts a process in the background for 300 seconds.
+  - jobs  : shows the background jobs.
+  - ps aux | grep sleep  : shows the sleep process and its PID.
+  - kill <PID>  : stops the process.
+  - kill -STOP <PID>  : pauses the process.
+  - kill -CONT <PID>  : starts the paused process again.
+
+Makefile
+--------
+The Makefile builds all the programs.
+  - CC is the compiler (gcc). CFLAGS = -Wall shows warnings.
+  - "all" builds process_creation, output_program and simple_program.
+  - process_creation and simple_program are built from their own .c file.
+  - output_program: first file1.c and file2.c are compiled to file1.o and
+    file2.o (gcc -c). Then gcc links the two .o files into output_program.
+    This shows the work of the linker.
+  - "run" builds everything, runs the three programs, and runs ldd.
+  - "clean" deletes the programs and the .o files.
+  - .PHONY means all, run and clean are commands, not files.
+
+==================================================
+PART 2: THE JOB OF THE LINKER
+==================================================
+The compiler changes each .c file into an object file (.o).
+An object file can call a function that is in another file or in a library.
+For example, hello() is in file1.c, and printf() is in the C library.
+The object file does not know where these functions are.
+The linker joins all the object files and libraries into one program
+(an executable file).
+It connects each function call to the real function.
+If it cannot find a function, it shows an "undefined reference" error.
+
+==================================================
+PART 3: THE JOB OF THE LOADER
+==================================================
+The loader is part of the operating system.
+It works when we run a program.
+It takes the program from the disk and puts it in memory.
+It also loads the libraries that the program needs.
+Then the CPU starts to run the program.
+
+Short answer: the linker makes the program, and the loader puts it in
+memory and starts it.
