@@ -1,9 +1,9 @@
 CSE233 - Assignment 2 - Answers
-Name: Sondos Ahmed Ibrahim
+Name: Sondos Ahmed Ibrahim          ID:24100564
 
-==================================================
+
 PART 1: WHAT EACH FILE DOES
-==================================================
+
 
 process_creation.c (Lab 5, Exercise 1)
 --------------------------------------
@@ -24,7 +24,7 @@ The two lines can come in any order, because both processes run at the same
 time.
 
 file1.c and file2.c (Lab 5, Exercise 5)
----------------------------------------
+
 These two files make one program together.
   - file1.c has the function hello(). It prints "Hello from file1!".
   - file2.c has main(). It calls hello(). The code of hello() is not in
@@ -43,7 +43,7 @@ If I delete hello() from file1.c, the linker gives an error:
 This shows that the linker connects the files.
 
 simple_program.c (Lab 5, Exercise 6)
-------------------------------------
+
 This program prints "This is a simple program." with printf().
 I use the command "ldd simple_program" to see the libraries it needs.
 The list shows these libraries:
@@ -54,7 +54,7 @@ The libraries are loaded when the program runs, not when it is compiled.
 The numbers and paths can be different on each computer.
 
 Lab 5 terminal commands (Exercises 2, 3 and 4)
-----------------------------------------------
+
 These exercises use terminal commands. There is no C code.
   - sleep 300 &  : starts a process in the background for 300 seconds.
   - jobs  : shows the background jobs.
@@ -64,7 +64,7 @@ These exercises use terminal commands. There is no C code.
   - kill -CONT <PID>  : starts the paused process again.
 
 Makefile
---------
+
 The Makefile builds all the programs.
   - CC is the compiler (gcc). CFLAGS = -Wall shows warnings.
   - "all" builds process_creation, output_program and simple_program.
@@ -76,9 +76,9 @@ The Makefile builds all the programs.
   - "clean" deletes the programs and the .o files.
   - .PHONY means all, run and clean are commands, not files.
 
-==================================================
+
 PART 2: THE JOB OF THE LINKER
-==================================================
+
 The compiler changes each .c file into an object file (.o).
 An object file can call a function that is in another file or in a library.
 For example, hello() is in file1.c, and printf() is in the C library.
@@ -88,9 +88,8 @@ The linker joins all the object files and libraries into one program
 It connects each function call to the real function.
 If it cannot find a function, it shows an "undefined reference" error.
 
-==================================================
 PART 3: THE JOB OF THE LOADER
-==================================================
+
 The loader is part of the operating system.
 It works when we run a program.
 It takes the program from the disk and puts it in memory.
